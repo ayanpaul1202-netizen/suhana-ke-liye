@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Suhana 👀</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  color: #222;
+}
+
+.container { margin-top: 100px; }
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yesBtn { background: #28a745; color: white; }
+#noBtn { background: #dc3545; color: white; position: absolute; }
+
+#roast {
+  font-size: 14px;
+  color: #444;
+  margin-top: 20px;
+}
+
+.big {
+  transform: scale(1.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+  <h1>Suhana… one serious question 😏</h1>
+  <p>Do you love me? 💖</p>
+  <button id="yesBtn" onclick="goToPage2()">Yes</button>
+  <button id="noBtn">No</button>
+  <div id="roast"></div>
+</div>
+
+<div class="container" id="page2" style="display:none;">
+  <h1>🤖 AI ANALYZING...</h1>
+  <p>Detecting honesty level... ██████░░ 78%</p>
+</div>
+
+<div class="container" id="page3" style="display:none;">
+  <h1>⚠️ Lie detected</h1>
+  <p>You sure about that? Try again 😌</p>
+  <button onclick="goToPage4()">Okay fine... Yes</button>
+</div>
+
+<div class="container" id="page4" style="display:none;">
+  <h1>⏳ FINAL DECISION</h1>
+  <p id="countdown">5</p>
+  <button class="big" onclick="goToFinal()">YES YES YES</button>
+</div>
+
+<div class="container" id="finalPage" style="display:none;">
+  <h1>😂💀</h1>
+  <p id="finalText" style="font-size: 24px;"></p>
+</div>
+
+<script>
+let moveCount = 0;
+
+const roasts = [
+  "Why are you chasing 'No'? 🤨",
+  "Caught lacking 😭",
+  "Just press Yes already 😂",
+  "System says you’re lying 🤖",
+  "Bro really tried to press No 💀",
+  "Not fast enough 😏"
+];
+
+const finalMsgs = [
+  "haha i don't bewakoof 🤡",
+  "this was a full setup 😈",
+  "you fell into my trap 😂",
+  "emotional damage 💀",
+  "caught in 8K ultra HD 📸😂"
+];
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  moveCount++;
+
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  document.getElementById("roast").innerText =
+    roasts[Math.floor(Math.random() * roasts.length)];
+
+  // Make YES bigger over time 😈
+  if (moveCount > 3) {
+    document.getElementById("yesBtn").classList.add("big");
+  }
+});
+
+function goToPage2() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page3").style.display = "block";
+  }, 2000);
+}
+
+function goToPage4() {
+  document.getElementById("page3").style.display = "none";
+  document.getElementById("page4").style.display = "block";
+
+  let count = 5;
+  const timer = setInterval(() => {
+    count--;
+    document.getElementById("countdown").innerText = count;
+
+    if (count === 0) {
+      clearInterval(timer);
+      goToFinal();
+    }
+  }, 1000);
+}
+
+function goToFinal() {
+  document.getElementById("page4").style.display = "none";
+  document.getElementById("finalPage").style.display = "block";
+
+  document.getElementById("finalText").innerText =
+    finalMsgs[Math.floor(Math.random() * finalMsgs.length)];
+}
+</script>
+
+</body>
+</html>
